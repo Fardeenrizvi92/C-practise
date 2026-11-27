@@ -4,6 +4,7 @@
 // int top=-1;
 
 // void pop(){
+
 //     if(top==-1){
 //         cout<<"underflow";
 //         return;
@@ -37,8 +38,8 @@
 
 //using classes
 
-#include<iostream>
-using namespace std;
+// #include<iostream>
+// using namespace std;
 
 
 // class Stack{
@@ -91,62 +92,108 @@ using namespace std;
 
 
 //stack using linked list
-#include<iostream>
+// #include<iostream>
+// using namespace std;
+
+// struct node{
+//     int data;
+//    node* next;
+// };
+// class Stack{
+//    public:
+//    node* top;
+
+//    Stack(){
+//     top=nullptr;
+//    }
+
+//    void push(int value){
+//     node* newnode=new node();
+//     newnode->data = value;
+//     newnode->next=top;
+//     top=newnode;
+//    }
+
+//    void pop(){
+//     if(top==nullptr){
+//         cout<<"underflow";
+//         return;
+//     }
+//     cout<<"deleted element"<<top->data;
+//     node* temp=top;
+//     top=top->next;
+//     delete temp;
+//    }
+
+//    void display(){
+
+//     if(top==nullptr){
+//         cout<<"underflow";
+//         return;
+//     }
+//     node* temp=top;
+//     while(temp!=nullptr){
+//         cout<<temp->data<<" ";
+//         temp=temp->next;
+//     }
+//    }
+
+
+// };
+
+// int main(){
+//     Stack s;
+//     s.push(10);
+//     s.push(20);
+//     s.push(30);
+//     s.display();
+//     s.pop();
+//     s.pop();
+//     s.display();
+// }
+#include<bits/stdc++.h>
 using namespace std;
 
-struct node{
-    int data;
-   node* next;
-};
-class Stack{
-   public:
-   node* top;
 
-   Stack(){
-    top=nullptr;
-   }
+class  Stack{
+    public:
+    int arr[5];
+    int minS[5];
+    int top1=-1;
+    int top2=-1;
+    
 
-   void push(int value){
-    node* newnode=new node();
-    newnode->data = value;
-    newnode->next=top;
-    top=newnode;
-   }
-
-   void pop(){
-    if(top==nullptr){
-        cout<<"underflow";
-        return;
+    void push(int value){
+        arr[++top1]=value;
+        if(top2==-1) minS[++top2]=value;
+        else{
+        minS[++top2]=min(minS[top2-1],value);
+        }
     }
-    cout<<"deleted element"<<top->data;
-    node* temp=top;
-    top=top->next;
-    delete temp;
-   }
-
-   void display(){
-
-    if(top==nullptr){
-        cout<<"underflow";
-        return;
+    void pop(){
+        if(top1==-1 || top2==-1) cout<<"underflow";
+        
+        top1--;
+        top2--;
     }
-    node* temp=top;
-    while(temp!=nullptr){
-        cout<<temp->data<<" ";
-        temp=temp->next;
+    int getmin(){
+        return minS[top2];
     }
-   }
-
-
 };
 
 int main(){
     Stack s;
-    s.push(10);
-    s.push(20);
-    s.push(30);
-    s.display();
+    s.push(5);
+    s.push(3);
+    s.push(7);
     s.pop();
+    cout<<s.getmin();
+
+
+    s.push(5);
     s.pop();
-    s.display();
+    cout<<s.getmin();
+    
+    
+
 }

@@ -92,8 +92,9 @@ class queue{
             front=newnode;
             rear=newnode;
         }
+        else{
         rear->next=newnode;
-        rear=newnode;
+        rear=newnode;}
 
         
     }
